@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Table</title>
+</head>
+
+<style>
+    table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 60%;
+}
+
+    td, th, tc {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
+
+</style>
+</head>
+
+<script src="./PFAS.js"></script>
+<body>
+    <h1><a>PFTeA Concentration in Bodies of Water in Michigan</a></h1>
+    <table id="pfasTable">
+        <tr>
+            <th>Date</th>
+            <th>Body of Water</th>
+            <th>PFTeA Concentration (ppt)</th>
+        </tr>
+    </table>
+
+    <script>
+        var myTable = document.getElementById('pfasTable')
+
+        function popTable(feature){
+            var myRow = document.createElement('tr')
+            var myCell1 = document.createElement('td')
+            var myCell2 = document.createElement('td')
+            var myCell3 = document.createElement('td')
+            var Date = feature.properties.CollectionDate
+            var Body = feature.properties.Waterbody
+            var PFTeA = feature.properties.CAS376067_PFTeA
+
+            myCell1.innerHTML = Date
+            myCell2.innerHTML = Body
+            myCell3.innerHTML = PFTeA
+
+            myRow.append(myCell1)
+            myRow.append(myCell2)
+            myRow.append(myCell3)
+            myTable.append(myRow)
+        }
+        data.features.forEach(e => {popTable(e);
+        })
+
+        var cells = document.querySelectorAll('td:nth-child(3)');
+
+        cells.forEach(cell => {
+        var concentration = parseFloat(cell.innerText);
+
+        if (concentration <= 0.8) {
+        cell.style.backgroundColor = '#ffffff';
+        } 
+        else if (concentration > 0.8 && concentration <= 1.6) {
+        cell.style.backgroundColor = '#fcc2c2';
+        } 
+        else if (concentration > 1.6 && concentration <= 2.4) {
+        cell.style.backgroundColor = '#ff8585';
+        } 
+        else if (concentration > 2.4 && concentration <= 3.6) {
+        cell.style.backgroundColor = '#fc4444';
+        } 
+        else {
+        cell.style.backgroundColor = '#ff0000';
+        } 
+        });
+
+    </script>
+</body>
+</html>
